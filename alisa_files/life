@@ -41,6 +41,7 @@ USB_FOLDER_PATH_8T=/Volumes/HDD_8T/
 USB_FOLDER_PATH_2T_V2=/Volumes/HDD_2TB_V2/
 USB_FOLDER_PATH_4T_V2=/Volumes/HDD_4T_V2/
 USB_FOLDER_PATH_4T_V3=/Volumes/HDD_4T_V3/
+USB_FOLDER_PATH_4T_V4=/Volumes/HDD_4T_V4/
 USB_FOLDER_PATH_500G=/Volumes/HDD_500G/
 T7_DRIVE=/Volumes/T7/
 
@@ -96,6 +97,7 @@ get_usb_folder() {
         "$USB_FOLDER_PATH_2T_V2"
         "$USB_FOLDER_PATH_4T_V2"
         "$USB_FOLDER_PATH_4T_V3"
+        "$USB_FOLDER_PATH_4T_V4"
         "$USB_FOLDER_PATH_500G"
         "$T7_DRIVE"
     )
@@ -131,7 +133,7 @@ function kat(){
 function stock(){
 
     if [[ $HOTWORD_ENV == 'MAC_MINI_M2' ]]; then
-        python3 $OFTENUSED_PATH/StockTW/get_divined_date.py
+        python $OFTENUSED_PATH/StockTW/get_divined_date.py
     else
         python $OFTENUSED_PATH/StockTW/get_divined_date.py
     fi
@@ -524,6 +526,35 @@ function aex(){
     clear
 }
 
+function azip(){
+
+    if [ -z "$1" ]; then
+        printf "$LIGHT_RED -The first parameter should not be empty - $END\n"
+        return
+    fi
+
+    if [ -d $T_PATH ];
+    then
+        DES_PATH=$V_FOLDER_T_PATH
+        DOWNLOAD_PATH=$T_PATH
+    else
+        DES_PATH=~/Downloads/v/
+        DOWNLOAD_PATH=~/Downloads/
+    fi
+
+    zip -s 0 $1 --out $DOWNLOAD_PATH/combined.zip
+
+    if [ "$2" == "" ] ;
+    then
+        unzip $DOWNLOAD_PATH/combined.zip -d $DOWNLOAD_PATH
+    else
+        echo "Password = $2 "
+        unzip -P $2 $DOWNLOAD_PATH/combined.zip -d $DOWNLOAD_PATH
+    fi
+
+    rm -rf $DOWNLOAD_PATH/combined.zip
+}
+
 
 
 function acpy(){
@@ -722,10 +753,10 @@ function collect_jira(){
 
     if [ "$1" == "t" ];
     then
-        python3 ~/Documents/Github/Amt_work_platform/Jira/jira_2025_analyzer_for_telly.py > $TELLY_JIRA_FILE
+        python ~/Documents/Github/Amt_work_platform/Jira/jira_2025_analyzer_for_telly.py > $TELLY_JIRA_FILE
         JIRA_FILE=$TELLY_JIRA_FILE
     else
-        python3 ~/Documents/Github/Amt_work_platform/Jira/Jira_202X_analyzer.py > $AMT_JIRA_FILE
+        python ~/Documents/Github/Amt_work_platform/Jira/Jira_202X_analyzer.py > $AMT_JIRA_FILE
         JIRA_FILE=$AMT_JIRA_FILE
     fi
 
@@ -763,6 +794,10 @@ function covert_jira_csv(){
     then
         cp amtran_out.csv fo27u24gp_jira.csv
         echo "To generate to FO27U24GP JIRA"
+    elif [ "$1" == "a" ];
+    then
+        cp amtran_out.csv pg32ucdn_qre_jira.csv
+        echo "To generate to PG32UCDN JIRA"
     else
         echo "No specific amtran_out.csv!!!"
     fi
