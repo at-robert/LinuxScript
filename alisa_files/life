@@ -78,8 +78,8 @@ ALIST_PATH=~/Downloads/output_log/temp.txt
 ALIST_PATH_DUP=~/Downloads/output_log/dup.txt
 ALIST_PATH_DUP_OUT=~/Downloads/output_log/dup_out.txt
 
-AMT_JIRA_FILE=~/Downloads/AmTRAN_JIRA.txt
-TELLY_JIRA_FILE=~/Downloads/Telly_Jira.txt
+AMT_JIRA_FILE=~/Downloads/output_log/AmTRAN_JIRA.txt
+TELLY_JIRA_FILE=~/Downloads/output_log/Telly_Jira.txt
 
 SCPF_FODLER_PATH=~/Downloads/scp_folder
 LOCAL_SERVER=robert.lo@192.168.13.7
