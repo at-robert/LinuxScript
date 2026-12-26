@@ -1150,3 +1150,20 @@ function aclean(){
         return
     fi
 }
+
+function chk_mp4(){
+
+    if [ "$1" == "" ] ;
+    then 
+        $LINUXSCRIPT_PATH/check_mp4.sh $T_PATH/*.mp4
+        return
+    else
+        $LINUXSCRIPT_PATH/check_mp4.sh $1/*.mp4
+    fi
+
+    
+}
+
+
+
+
